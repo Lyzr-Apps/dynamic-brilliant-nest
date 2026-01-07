@@ -1,0 +1,48 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "695e47fa1e6c0a5595529fd0",
+  "agent_purpose": "calculator",
+  "description": "Applies Lyzr pricing structure to architecture specifications, calculates itemized costs for retrieval operations, creation fees, and model token usage, generates detailed cost breakdown",
+  "response_schema": {
+    "status": "string (success|error)",
+    "result": {
+      "total_value": "number",
+      "breakdown": [
+        {
+          "category": "string",
+          "amount": "number",
+          "description": "string"
+        }
+      ],
+      "summary": "string",
+      "currency": "string (optional)"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string (ISO)"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "total_value": 150.0,
+      "breakdown": [
+        {
+          "category": "Base Cost",
+          "amount": 100,
+          "description": "Primary calculation"
+        },
+        {
+          "category": "Additional",
+          "amount": 50,
+          "description": "Extra charges"
+        }
+      ],
+      "summary": "Total calculated based on input parameters"
+    },
+    "metadata": {
+      "agent_name": "Cost Calculator Agent",
+      "timestamp": "2025-01-15T10:30:00Z"
+    }
+  }
+}
